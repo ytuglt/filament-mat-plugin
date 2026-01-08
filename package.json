@@ -1,0 +1,88 @@
+{
+  "name": "filament-mat-vscode",
+  "displayName": "Filament Material (.mat) Language Support",
+  "description": "Syntax highlighting, completion, and navigation for Google Filament material (.mat) files.",
+  "version": "0.0.1",
+  "publisher": "ytuglt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ytuglt/filament-mat-plugin.git"
+  },
+  "homepage": "https://github.com/ytuglt/filament-mat-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/ytuglt/filament-mat-plugin/issues"
+  },
+  "keywords": [
+    "filament",
+    "material",
+    "mat",
+    "glsl",
+    "language",
+    "syntax",
+    "lsp"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/src/extension.js",
+  "activationEvents": [
+    "onLanguage:filament-mat"
+  ],
+  "qna": "marketplace",
+  "contributes": {
+    "languages": [
+      {
+        "id": "filament-mat",
+        "aliases": [
+          "Filament Material",
+          "filament-mat"
+        ],
+        "extensions": [
+          ".mat"
+        ],
+        "firstLine": "^\\s*material\\s*\\{",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "filament-mat",
+        "scopeName": "source.filament-mat",
+        "path": "./syntaxes/filament-mat.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "filament-mat",
+        "path": "./snippets/filament-mat.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "lint": "eslint .",
+    "package": "npm run compile && npx --yes @vscode/vsce package --allow-missing-repository --no-dependencies",
+    "publish": "npm run compile && npx --yes @vscode/vsce publish --no-dependencies",
+    "publish:patch": "npm run compile && npx --yes @vscode/vsce publish patch --no-dependencies",
+    "publish:minor": "npm run compile && npx --yes @vscode/vsce publish minor --no-dependencies",
+    "publish:major": "npm run compile && npx --yes @vscode/vsce publish major --no-dependencies",
+    "login": "npx --yes @vscode/vsce login"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "@types/vscode": "^1.85.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.11",
+    "vscode-uri": "^3.0.8"
+  }
+}

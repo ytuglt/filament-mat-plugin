@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Filament Material",
+  "scopeName": "source.filament-mat",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keyValue" },
+    { "include": "#keywords" },
+    { "include": "#structs" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "keyValue": {
+      "patterns": [
+        {
+          "name": "meta.object.member.key.filament-mat",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\b(?=\\s*:)" ,
+          "captures": {
+            "1": { "name": "entity.name.tag.filament-mat" }
+          }
+        },
+        {
+          "name": "punctuation.separator.key-value.filament-mat",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.comma.filament-mat",
+          "match": ","
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.filament-mat",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.filament-mat",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.filament-mat",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.filament-mat", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.filament-mat",
+          "match": "\\b(0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.filament-mat",
+          "match": "\\b(material|vertex|fragment|parameters|requires|variantFilter|subpasses)\\b"
+        },
+        {
+          "name": "keyword.other.filament-mat",
+          "match": "\\b(name|shadingModel|parameters|requires|variantFilter|variables|vertexDomain|interpolation|blending|transparency|postLightingBlending|culling|doubleSided|depthWrite|depthCulling|colorWrite|maskThreshold|specularAmbientOcclusion|multiBounceAmbientOcclusion|specularAntiAliasing|specularAntiAliasingVariance|specularAntiAliasingThreshold|shadowMultiplier|clearCoatIorChange|flipUV|visibility)\\b"
+        },
+        {
+          "name": "constant.language.filament-mat",
+          "match": "\\b(lit|subsurface|cloth|unlit|specularGlossiness|opaque|transparent|fade|add|masked|multiply|screen|default|twoPassesOneSide|twoPassesTwoSides|none|front|back|frontAndBack|object|world|view|device|smooth|flat|uv0|uv1|color|position|tangents|dynamicLighting|directionalLighting|shadowReceiver|skinning)\\b"
+        },
+        {
+          "name": "constant.language.boolean.filament-mat",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "support.function.builtin.filament-mat",
+          "match": "\\b(prepareMaterial|getUV0|getUV1|getWorldPosition|getWorldOffset|getWorldCameraPosition|getPosition)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.filament-mat",
+          "match": "\\b(bool|bool2|bool3|bool4|int|int2|int3|int4|uint|uint2|uint3|uint4|float|float2|float3|float4|float3x3|float4x4|mat3|mat4|sampler2d|sampler2dArray|samplerCubemap|samplerExternal)(?:\\s*\\[[^\\]]*\\])?(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "support.type.builtin.glsl.filament-mat",
+          "match": "\\b(void|bvec2|bvec3|bvec4|ivec2|ivec3|ivec4|uvec2|uvec3|uvec4|vec2|vec3|vec4|mat2|mat3|mat4|sampler1D|sampler2D|sampler3D|samplerCube|sampler2DArray|samplerCubeArray)\\b"
+        },
+        {
+          "name": "support.type.user.filament-mat",
+          "match": "\\b([A-Z][A-Za-z0-9_]*)\\b(?=\\s+[A-Za-z_][A-Za-z0-9_]*\\s*(?:[=;,)\\]]))"
+        }
+      ]
+    },
+    "structs": {
+      "patterns": [
+        {
+          "name": "meta.struct.filament-mat",
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.filament-mat" },
+            "2": { "name": "entity.name.type.struct.filament-mat" }
+          }
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "meta.function.definition.filament-mat",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "storage.type.function.return.filament-mat" },
+            "2": { "name": "entity.name.function.filament-mat" }
+          }
+        },
+        {
+          "name": "meta.function.call.filament-mat",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "support.function.call.filament-mat" }
+          }
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.filament-mat",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

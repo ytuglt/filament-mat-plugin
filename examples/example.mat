@@ -1,0 +1,66 @@
+// 示例：用于验证语法高亮、补全、hover、跳转、outline
+
+material {
+  name : "Example",
+  shadingModel : lit,
+  blending : opaque,
+  culling : back,
+  vertexDomain : device,
+  interpolation : smooth,
+
+  // 故意写一个未知属性（应给 Warning）
+  unknownProperty : 1,
+
+  // parameters 是对象数组：每项至少有 name / type
+  parameters : [
+    { type : float4, name : baseColor },
+    { type : float, name : roughness },
+    { type : sampler2d, name : albedo },
+
+    // 数组类型（用于验证：float4[] / float[8]）
+    { type : float4[], name : colors },
+    { type : float[8], name : positions },
+
+    // 故意重复参数名（应给 Error）
+    { type : float, name : roughness },
+
+    // 故意错误 type（应给 Error）
+    { type : sampler3d, name : badSampler }
+  ],
+
+  // requires / variantFilter 是字符串数组
+  requires : [ uv0, position ],
+  variantFilter : [ skinning, shadowReceiver ]
+}
+
+vertex {
+  void materialVertex(inout MaterialVertexInputs material) {
+    float myHelper(float x) {
+      return x * 2.0;
+    }
+
+    // 下面两处调用应能补全/hover，并且：
+    // - myHelper 可跳转到上面的定义（user-defined）
+    // - prepareMaterial 是 built-in（不跳转，但会标注 built-in）
+    myHelper(1.0);
+    prepareMaterial(material);
+
+    // 在这里输入 baseColor / roughness 应能补全并可跳转到 parameters
+  }
+}
+
+fragment {
+  void material(inout MaterialInputs material) {
+    // struct + 自定义类型（用于验证高亮：struct 名、类型名）
+    struct MyType {
+      float v;
+    };
+    MyType t;
+
+    // GLSL 内置类型（用于验证高亮：vec4/mat4 等）
+    vec4 c = vec4(1.0);
+    mat4 m = mat4(1.0);
+
+    // baseColor
+  }
+}

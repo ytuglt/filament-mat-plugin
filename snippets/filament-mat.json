@@ -1,0 +1,31 @@
+{
+  "Filament material skeleton": {
+    "prefix": "material",
+    "body": [
+      "material {",
+      "  name : \"${1:MyMaterial}\" ,",
+      "  shadingModel : ${2:lit} ,",
+      "  blending : ${3:opaque} ,",
+      "  parameters : [",
+      "    { type : float4, name : baseColor },",
+      "    { type : float, name : roughness },",
+      "    { type : sampler2d, name : albedo }",
+      "  ],",
+      "  requires : [ uv0 ]",
+      "}",
+      "",
+      "vertex {",
+      "    void materialVertex(inout MaterialVertexInputs material) {",
+      "      $0",
+      "    }",
+      "  }",
+      "",
+      "fragment {",
+      "    void material(inout MaterialInputs material) {",
+      "    }",
+      "  }",
+      ""
+    ],
+    "description": "Create a basic Filament material template"
+  }
+}
